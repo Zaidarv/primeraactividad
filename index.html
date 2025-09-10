@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Página Sencilla</title>
+  <meta name="description" content="Página web sencilla y moderna, lista para personalizar." />
+  <!-- <link rel="icon" href="/favicon.ico"> -->
+  <style>
+    :root{
+      --bg:#89999;           /* slate-900 */
+      --txt:#e2e8f0;          /* slate-200 */
+      --muted:#94a3b8;        /* slate-400 */
+      --card:#111827;         /* gray-900 */
+      --brand:#22c55e;        /* green-500 */
+      --brand-700:#15803d;    /* green-700 */
+      --ring:#34d399;         /* lemerald-400 */
+      --shadow: 0 10px 25px rgba(0,0,0,.25);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#0b1025 0%, var(--bg) 40%, #0b1025 100%);color:var(--txt);font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px, 92%);margin-inline:auto}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.6);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 160deg, var(--brand), #60a5fa, #a78bfa, var(--brand));box-shadow:0 0 0 2px rgba(255,255,255,.05)}
+    .links{display:flex;gap:22px}
+    .links a{color:var(--muted)}
+    .links a:hover{color:var(--txt)}
+    .menu-btn{display:none;background:none;border:0;color:var(--txt);font-size:26px}
+
+    /* Hero */
+    .hero{padding:72px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.12);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px}
+    .h1{font-size:clamp(28px, 4vw, 46px);line-height:1.1;margin:14px 0 10px}
+    .lead{color:#cbd5e1;font-size:clamp(16px, 2.3vw, 20px)}
+    .cta{margin-top:20px;display:flex;gap:14px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--txt);cursor:pointer}
+    .btn.primary{background:var(--brand);border-color:transparent;color:#062414;font-weight:700;box-shadow:var(--shadow)}
+    .btn.primary:hover{background:var(--brand-700);color:#eafff2}
+    .mock{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{padding:56px 0}
+    .section-title{font-size:clamp(22px,3vw,30px);margin:0 0 16px}
+    .muted{color:var(--muted)}
+
+    /* Features */
+    .grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h3{margin:8px 0 6px;font-size:18px}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+    .about .blob{aspect-ratio:1;border-radius:24px;background:radial-gradient(120% 100% at 20% 20%, rgba(34,197,94,.35), transparent 55%), radial-gradient(120% 100% at 90% 80%, rgba(99,102,241,.35), transparent 55%), #0b122b;border:1px solid rgba(255,255,255,.08)}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input, textarea{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b122b;color:var(--txt)}
+    input:focus, textarea:focus{outline:2px solid var(--ring);border-color:transparent}
+    textarea{min-height:130px;resize:vertical}
+    .note{font-size:13px;color:var(--muted)}
+
+    /* Footer */
+    footer{padding:26px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .links{display:none}
+      .menu-btn{display:block}
+      .mobile{display:none;flex-direction:column;gap:12px;padding:12px 0}
+      .mobile a{padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+      .mobile.show{display:flex}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand"><span class="logo"></span><span>Mi Marca</span></a>
+      <nav class="links" aria-label="Principal">
+        <a href="#caracteristicas">Características</a>
+        <a href="#sobre">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+    <div class="container mobile" id="mobileMenu" aria-label="Menú móvil">
+      <a href="#caracteristicas">Características</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="container hero">
+      <div>
+        <span class="badge">✨ Plantilla lista para usar</span>
+        <h1 class="h1">Página web sencilla, moderna y responsive</h1>
+        <p class="lead">Edita los textos, cambia los colores y agrega tus imágenes. Ideal para un portafolio, una pequeña empresa o un proyecto escolar.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contacto">Empezar</a>
+          <a class="btn" href="#caracteristicas">Ver características</a>
+        </div>
+      </div>
+      <div class="mock">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Ilustración de una interfaz" loading="lazy">
+      </div>
+    </section>
+
+    <section id="caracteristicas" class="container">
+      <h2 class="section-title">Características</h2>
+      <p class="muted">Todo lo esencial para comenzar rápido.</p>
+      <div class="grid" role="list">
+        <article class="card" role="listitem">
+          <h3>Una sola página</h3>
+          <p>Diseño claro y directo con navegación interna por secciones.</p>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Estilos personalizables</h3>
+          <p>Colores y bordes con variables CSS para cambiar la identidad en segundos.</p>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Accesible y responsive</h3>
+          <p>Etiquetas semánticas, buen contraste y adaptación a móviles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre" class="container about">
+      <div>
+        <h2 class="section-title">Sobre mí / Nosotros</h2>
+        <p class="muted">Escribe aquí una breve descripción de quién eres o qué hace tu proyecto. Puedes incluir tu misión, servicios o el valor que ofreces.</p>
+        <ul>
+          <li>✅ Experiencia en [tu área]</li>
+          <li>✅ Enfoque en resultados</li>
+          <li>✅ Trabajo colaborativo</li>
+        </ul>
+      </div>
+      <div class="blob" aria-hidden="true"></div>
+    </section>
+
+    <section id="contacto" class="container">
+      <h2 class="section-title">Contacto</h2>
+      <p class="muted">Completa el formulario y me pondré en contacto contigo.</p>
+      <form id="contactForm">
+        <label>
+          Nombre
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </label>
+        <label>
+          Correo
+          <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required>
+        </label>
+        <label>
+          Mensaje
+          <textarea name="mensaje" placeholder="¿Cómo puedo ayudarte?" required></textarea>
+        </label>
+        <div class="note">Este formubnbmnnlario no envía datos a un servidor. Puedes conectarlo a Google Forms, Formspree, Netlify Forms o tu backend.</div>
+        <button class="btn primary" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Tu Nombre. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    // Año automático en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const btn = document.querySelector('.menu-btn');
+    const mobile = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      const open = mobile.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Envío básico por mailto como fallback (abre el cliente de correo)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const nombre = encodeURIComponent(data.get('nombre'));
+      const correo = encodeURIComponent(data.get('correo'));
+      const mensaje = encod
